@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn robotics | PaiByTwo</title>
+<meta name="description" content="Free robotics and Physical AI courses, tutorials and build guides, arranged by PaiByTwo into learning paths for students, builders and teachers in India.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&family=Poppins:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light;--plum:#5a3650;--deep:#43263b;--blue:#1d4f9f;--trap:#ffd43b;--bg:#fff;--soft:#f5eff3;--ink:#2a1a25;--mute:#6a5664;--line:#ddcfd8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,4vw,38px)}p{margin:0}a{color:var(--blue);text-underline-offset:3px}
+.w{max-width:1200px;margin:auto;padding-inline:20px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head><body>
+<!-- Top bar: shows only when the page is opened on its own, not inside a Wix embed -->
+<style>
+#site{background:var(--deep);color:#fff}#site .w{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;min-height:52px}
+#site a{color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}#site a:hover{text-decoration:underline}
+#site a:first-child{font:700 19px Poppins,sans-serif;margin-right:auto}#site :focus-visible{outline-color:#fff}
+</style>
+<nav id="site" aria-label="PaiByTwo website" hidden><div class="w"><a href="https://www.paibytwolabs.com/">PaiByTwo</a><a href="https://www.paibytwolabs.com/s-projects-basic">Research</a><a href="https://www.paibytwolabs.com/paimonitor">PaiMonitor</a></div></nav>
+<script>if(window.self===window.top)document.getElementById('site').hidden=false</script>
+
+<style>
+.hero{background:var(--plum);color:#fff}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:end;padding-top:40px}
+.hero h1{font-size:clamp(34px,5.4vw,56px);font-weight:700;line-height:1.05}
+.hero .t{padding-bottom:48px;align-self:center}
+.hero .t p{font-size:19px;margin-top:18px;max-width:34em}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.go a{min-height:48px;padding:11px 20px;font-weight:700;text-decoration:none;border:2px solid var(--trap);color:#fff}
+.go a:first-child{background:var(--trap);color:var(--ink)}
+.hero :focus-visible{outline-color:#fff}
+#leg{display:block;width:100%;max-height:480px;user-select:none;-webkit-user-select:none}
+#foot{cursor:grab;touch-action:none}#foot:active{cursor:grabbing}
+.ctl{background:var(--trap);color:var(--ink)}
+.ctl .w{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;padding-block:12px}
+.ctl p{flex:1 1 420px}.ctl label{display:flex;gap:12px;align-items:center;font-weight:700;flex:0 1 330px}
+.ctl input{flex:1;accent-color:var(--plum);height:44px}
+@media(max-width:760px){.hero .w{grid-template-columns:minmax(0,1fr);gap:0;padding-top:28px}.hero .t{padding-bottom:8px}#leg{max-height:340px}}
+</style>
+<header class="hero"><div class="w">
+<div class="t"><h1>Learn to build robots that work in the real world</h1>
+<p>Free courses, tutorials and build guides from IITs, universities and open-source projects, picked by PaiByTwo and put in an order you can follow.</p>
+<div class="go"><a href="#paths">Choose a path</a><a href="#all">See all resources</a></div></div>
+<svg id="leg" viewBox="20 0 440 412" role="img" aria-label="Side view of a two-legged robot. Moving its foot changes the knee angle.">
+<rect x="20" y="400" width="440" height="12" fill="#ffd43b"/>
+<g stroke="#8f6b84" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" fill="none"><path id="far"/></g>
+<path d="M134 389h44v11h-44z" fill="#8f6b84"/>
+<path d="M185 24v-14" stroke="#fff" stroke-width="5"/><circle cx="185" cy="9" r="6" fill="#ffd43b"/>
+<rect x="150" y="24" width="82" height="48" rx="14" fill="#fff"/><circle cx="210" cy="47" r="8" fill="#1d4f9f"/>
+<rect x="178" y="70" width="28" height="14" fill="#cdb9c7"/>
+<rect x="146" y="82" width="98" height="92" rx="10" fill="#fff"/><path d="M164 104h40M164 118h26" stroke="#1d4f9f" stroke-width="6" stroke-linecap="round"/>
+<path id="near" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="200" cy="170" r="17" fill="#1d4f9f" stroke="#fff" stroke-width="5"/>
+<path id="mark" fill="none" stroke="#ffd43b" stroke-width="5"/>
+<circle id="knee" r="14" fill="#1d4f9f" stroke="#fff" stroke-width="5"/>
+<text id="ang" fill="#fff" font-family="Poppins,sans-serif" font-weight="700" font-size="25"></text>
+<text id="pi" fill="#ffd43b" font-family="Poppins,sans-serif" font-weight="700" font-size="25"></text>
+<g id="foot"><circle r="46" fill="transparent"/><path d="M-20-10h30q24 2 26 25h-56z" fill="#ffd43b"/></g>
+</svg></div></header>
+<div class="ctl"><div class="w"><p><b>Drag the foot.</b> The robot finds the knee angle that gets it there. That calculation is inverse kinematics, and a right angle is π/2, which is where our name comes from.</p>
+<label for="lift">Lift foot <input id="lift" type="range" min="0" max="100" value="38"></label></div></div>
+
+<style>
+#paths{padding-block:60px 64px}
+#paths .lead,#all .lead{margin-top:10px;max-width:42em;color:var(--mute)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:26px}
+.tabs button{border:0;background:var(--soft);padding:16px 18px;text-align:left;min-height:86px;border-right:2px solid #fff}
+.tabs b{display:block;font:700 18px/1.2 Poppins,sans-serif}.tabs span{color:var(--mute);font-size:15px}
+.tabs [aria-selected=true]{background:var(--blue);color:#fff}.tabs [aria-selected=true] span{color:#fff}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:6px solid var(--blue)}
+.steps li{padding:20px 20px 22px 0;display:flex;flex-direction:column;gap:8px}
+.steps .n{font:700 34px/1 Poppins,sans-serif;color:var(--blue)}
+.steps a{font:600 18px/1.25 Poppins,sans-serif}.steps p{font-size:16px}
+.tick{display:inline-flex;gap:9px;align-items:center;min-height:44px;font-size:15px;cursor:pointer;color:var(--mute)}
+.tick input{width:21px;height:21px;accent-color:var(--blue);margin:0}
+.steps .tick{margin-top:auto}#prog{font-weight:700;margin-top:4px}
+@media(max-width:760px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.tabs button{padding:13px;border:0}.tabs b{font-size:16px}.steps{grid-template-columns:minmax(0,1fr)}.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 0;padding:16px 0;border-bottom:1px solid var(--line)}.steps li>*{grid-column:2}.steps .n{grid-column:1;grid-row:1/4}}
+</style>
+<section id="paths"><div class="w"><h2>Start with what you want to make</h2>
+<p class="lead">Each path runs in order. Tick a step when you finish it, and this browser will remember.</p>
+<div class="tabs" role="tablist" aria-label="Learning paths" id="tabs"></div>
+<ol class="steps" id="steps" role="tabpanel"></ol><p id="prog" aria-live="polite"></p></div></section>
+
+<style>
+#all{background:var(--soft);padding-block:56px 64px}
+.bar{display:grid;grid-template-columns:2fr 1.4fr 1fr;gap:12px;margin-top:24px}
+.bar label{font-weight:700;font-size:15px}
+.bar input,.bar select{display:block;width:100%;height:48px;font-size:16px;font-weight:400;border:2px solid var(--plum);background:#fff;padding:0 12px;border-radius:0;margin-top:4px}
+.sw{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;margin-top:12px}.sw .tick{color:var(--ink);font-size:16px}
+.sw output{margin-left:auto;font-weight:700}
+.top{display:grid;grid-template-columns:260px minmax(0,1fr);gap:0 36px;margin-top:44px}
+.top>div h3{font-size:23px}.top>div p{color:var(--mute);margin-top:8px;font-size:16px}
+.top ul{list-style:none;margin:0;padding:0;background:#fff}
+.r{padding:18px 20px;border-bottom:2px solid var(--soft);display:grid;grid-template-columns:minmax(0,1fr) 172px;gap:4px 24px}
+.r h4{margin:0;font:600 18px/1.3 Poppins,sans-serif;overflow-wrap:anywhere}.r .by{color:var(--mute);font-size:15px}
+.r .first{margin-top:6px}.r aside{font-size:15px;line-height:1.45}.r aside b{display:block}
+.ind{display:inline-block;background:var(--trap);padding:1px 8px;margin-top:4px}
+.r.done h4 a{color:var(--mute)}
+#none{background:#fff;padding:28px;margin-top:28px}#none button,.reset{min-height:44px;border:2px solid var(--plum);background:#fff;padding:0 16px;font-weight:700;margin-top:12px}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bar label:first-child{grid-column:1/-1}.r{grid-template-columns:minmax(0,1fr);padding:16px}.r aside{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center}.r aside b{display:inline}.ind{margin:0}.sw output{margin:0;width:100%}}
+</style>
+<section id="all"><div class="w"><h2>All resources</h2>
+<p class="lead">Everything listed is free to read, watch or download. Certificates, robot kits and GPU time can cost extra. Levels are our own guidance.</p>
+<div class="bar"><label for="q">Search<input id="q" type="search" placeholder="Try ROS, drone or IIT" autocomplete="off"></label>
+<label for="top">Topic<select id="top"></select></label>
+<label for="lev">Level<select id="lev"><option value="">All levels</option><option value="1">Beginner</option><option value="2">Intermediate</option><option value="3">Advanced</option></select></label></div>
+<div class="sw"><label class="tick"><input type="checkbox" id="ind">From Indian institutes</label><label class="tick"><input type="checkbox" id="nohw">No robot or GPU needed</label><output id="cnt" aria-live="polite"></output></div>
+<div id="list"></div>
+<div id="none" hidden><p><b>No resources match these filters.</b> Try a shorter search word, or clear the filters.</p><button id="clr">Clear filters</button></div>
+</div></section>
+
+<style>
+.cl{background:var(--blue);color:#fff;padding-block:48px}.cl .w{display:flex;flex-wrap:wrap;gap:22px 48px;align-items:center;justify-content:space-between}
+.cl p{margin-top:10px;max-width:40em}.cl a{background:var(--trap);color:var(--ink);font-weight:700;padding:12px 22px;text-decoration:none}.cl :focus-visible{outline-color:#fff}
+.end{padding-block:26px 34px;font-size:15px;color:var(--mute)}.end p{max-width:62em}.end p+p{margin-top:8px}
+</style>
+<section class="cl"><div class="w"><div><h2>Bring this to your school or college</h2><p>PaiByTwo Classroom runs hands-on training in robotics, computer vision and machine learning, from school students to working professionals.</p></div><a href="https://www.paibytwolabs.com/partner" target="_top">Partner with PaiByTwo</a></div></section>
+<footer class="end"><div class="w"><p>All courses, code and videos belong to their authors, and each link opens the author's own page. Check the licence there before you reuse anything. A listing here does not mean the provider endorses PaiByTwo.</p>
+<p>Many of these links were found through the larger index at <a href="https://opensourcerobotics.dev/learn/" target="_blank" rel="noopener">Open Source Robotics</a>.</p></div></footer>
+
+<script>
+{
+/* ---- EDIT HERE: add a resource by copying one line ----
+[id, topic, level 1-3, needs, format, title, provider, what it is, first step, link, 1 if Indian institute]
+needs: v = watch or read, c = computer, g = GPU, k = robot or kit */
+const YT='https://www.youtube.com/playlist?list=',NV='https://docs.nvidia.com/learning/physical-ai/',GH='https://github.com/',HF='https://huggingface.co/';
+const T=[
+['base','Robotics foundations','Coordinates, kinematics, dynamics and the maths behind every robot.'],
+['build','Build and program','Motors, microcontrollers and complete robots you can put together.'],
+['ros','ROS 2 and robot software','How the programs inside a robot talk to each other.'],
+['sim','Simulation','Test a robot on your computer before you risk the hardware.'],
+['see','Vision and perception','Cameras, point clouds and working out where the robot is.'],
+['walk','Control and walking','Keep a robot stable, from a single motor to two legs.'],
+['ai','Robot learning','Reinforcement learning, imitation and vision-language-action models.'],
+['arm','Arms and grasping','Move an arm without collisions and pick things up.'],
+['move','Mobile robots and drones','Mapping, navigation and flight.'],
+['farm','Smart farming','Robots, sensors and datasets for crops, including insect monitoring.']];
+const R=[
+['nptel-intro','base',1,'v','Video course','Introduction to Robotics','IIT Madras, NPTEL','A first university course covering mechanisms, electronics and robot intelligence.','Watch the opening lectures and sketch the joints of a robot you have seen.',YT+'PLyqSpQzTE6M_XM9cvjLLO_Azt1FkgPhpH',1],
+['nptel-prat','base',1,'v','Video course','Robotics','D. K. Pratihar, IIT Kharagpur, NPTEL','Kinematics, trajectory planning, dynamics, control and robot vision in one course.','Work through the kinematics weeks with pen and paper.',YT+'PLbRMhDVUMngcdUbBySzyzcPiFTYWr4rV_',1],
+['nptel-iitb','base',2,'v','Video course','Robotics','IIT Bombay, NPTEL','Forty lessons that also cover robot vision, control and example robot studies.','Audit module 1 without making an account.','https://nptel.ac.in/courses/112101098',1],
+['modern','base',2,'c','Book and videos','Modern Robotics','Kevin Lynch and Frank Park, Northwestern','A widely used textbook with short matching videos and code.','Read the configuration space chapter alongside its videos.','https://modernrobotics.northwestern.edu/nu-gm-book-resource/'],
+['rob101','base',1,'c','Course','ROB 101: Computational Linear Algebra','University of Michigan Robotics','Linear algebra taught through robotics problems and programming.','Solve the first system of equations in code.',GH+'michiganrobotics/rob101'],
+['rbook','base',2,'c','Online book','Introduction to Robotics and Perception','Frank Dellaert and Seth Hutchinson','Teaches sensing, planning and learning through a series of example robots.','Run the first chapter as a notebook.','https://www.roboticsbook.org/intro.html'],
+['khatib','base',2,'v','Course','Introduction to Robotics (CS223A)','Oussama Khatib, Stanford','Classic lectures on manipulator kinematics, dynamics and control.','Watch lecture 1, then try the first handout.','https://see.stanford.edu/Course/CS223A'],
+
+['ftc','build',1,'k','Tutorial','Blocks Programming Tutorial','FIRST Tech Challenge','Program a competition robot by joining blocks, with no typing of code.','Read how a program is created and what each block does.','https://ftc-docs.firstinspires.org/en/latest/programming_resources/blocks/Blocks-Tutorial.html'],
+['pibot','build',1,'k','Build guide','Simple Raspberry Pi Robot','Adafruit','A small two-wheeled robot controlled with Python.','Check the parts list against what you can buy locally.','https://learn.adafruit.com/simple-raspberry-pi-robot/overview'],
+['soft','build',1,'k','Build guide','ME 23N: Soft Robots for Humanity','Stanford University','Build flexible robots and learn why softness is useful.','Pick one activity with materials you already have.','https://web.stanford.edu/class/me23n/'],
+['foc','build',2,'k','Tutorial','SimpleFOC: motor control from scratch','SimpleFOC project','Control brushless motors smoothly. Useful if you want to design your own actuators.','Read the theory section before you wire a motor.','https://docs.simplefoc.com/example_from_scratch'],
+['mecha','build',2,'v','Video course','Embedded Computing and Mechatronics','Northwestern University','Microcontrollers, sensors and motor drivers explained in short videos.','Watch the first microcontroller videos.',YT+'PLggLP4f-rq038O-uUOUEuDlK2Wov-aLOl'],
+['pupper','build',2,'k','Build guide','Stanford Pupper','Stanford Student Robotics','Build and control a small four-legged robot.','Read the full guide and cost the parts before ordering.','https://pupper.readthedocs.io/en/latest/'],
+['rover','build',3,'k','Build guide','Open Source Rover','NASA JPL','A six-wheeled rover modelled on the ones sent to Mars.','Study the mechanical design and parts list.',GH+'nasa-jpl/open-source-rover'],
+
+['ros2','ros',1,'c','Tutorial','ROS 2 Jazzy tutorials','ROS 2 contributors','The official lessons on nodes, topics, services and packages.','Drive the turtle in turtlesim from the keyboard.',GH+'ros2/ros2_documentation/blob/jazzy/source/Tutorials.rst'],
+['henki','ros',1,'c','Course','Robotics and ROS 2 Essentials','Henki Robotics, University of Eastern Finland','A practical course that teaches ROS 2 with a simulated robot.','Set up the course environment and run the first exercise.',GH+'henki-robotics/robotics_essentials_ros2'],
+['r2c','ros',2,'c','Tutorial','ros2_control concepts','Articulated Robotics','How ROS 2 connects controllers to real motors.','Read the concepts page and draw the data flow.','https://articulatedrobotics.xyz/tutorials/mobile-robot/applications/ros2_control-concepts/'],
+['bt','ros',2,'c','Tutorial','BehaviorTree.CPP tutorials','BehaviorTree.CPP contributors','Organise what a robot does next as a tree of simple actions.','Build the first tree in C++.','https://www.behaviortree.dev/docs/tutorial-basics/tutorial_01_first_tree/'],
+['uros','ros',2,'k','Tutorial','micro-ROS tutorials','micro-ROS contributors','Bring ROS 2 to small microcontrollers.','Run the first application on Linux, before using a board.','https://micro.vulcanexus.org/docs/tutorials/core/first_application_linux/'],
+
+['webots','sim',1,'c','Tutorial','Webots: your first simulation','Cyberbotics','Place a robot in a virtual world and make it move.','Finish tutorial 1.',GH+'cyberbotics/webots/blob/master/docs/guide/tutorial-1-your-first-simulation-in-webots.md'],
+['gazebo','sim',1,'c','Tutorial','Gazebo Harmonic tutorials','Gazebo contributors','Build worlds and robots in the simulator most often paired with ROS 2.','Build the simple moving robot.','https://gazebosim.org/docs/harmonic/tutorials/'],
+['academy','sim',1,'c','Exercises','Robotics Academy','JdeRobot','Ready-made exercises where you write only the robot’s Python logic.','Try the line-following exercise.','https://jderobot.github.io/RoboticsAcademy/'],
+['mujoco','sim',2,'c','Tutorial','MuJoCo programming and examples','Google DeepMind','A fast physics engine popular in walking and robot learning research.','Load a sample model in the viewer and push it around.','https://mujoco.readthedocs.io/en/stable/programming/index.html'],
+['isim','sim',1,'g','Course','Getting Started With Isaac Sim','NVIDIA','Realistic robot simulation on an NVIDIA GPU.','Check the hardware requirements first.',NV+'getting-started-with-isaac-sim/latest/index.html'],
+
+['cvpy','see',2,'c','Tutorial','OpenCV Python tutorials','OpenCV contributors','Image processing and camera basics with working code.','Load a photo, threshold it and count the shapes.','https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html'],
+['corke','see',1,'v','Video lessons','Introduction to image processing','Peter Corke, QUT Robot Academy','Short, clear lessons on how a machine reads an image.','Watch the first lesson.','https://robotacademy.net.au/lesson/introduction-to-image-processing/'],
+['geiger','see',2,'v','Video course','Computer Vision','Andreas Geiger, University of Tübingen','A full lecture course from image formation to learned vision.','Watch the introduction, then image formation.',YT+'PL05umP7R6ij35L2MHGzis8AEHz7mg381_'],
+['kalman','see',2,'c','Online book','Kalman and Bayesian Filters in Python','Roger Labbe','Learn to combine noisy sensors through interactive notebooks.','Run the g-h filter chapter.',GH+'rlabbe/Kalman-and-Bayesian-Filters-in-Python'],
+['o3d','see',2,'c','Tutorial','Open3D point-cloud tutorial','Open3D contributors','Work with 3D data from depth cameras and LiDAR.','Open and downsample a sample point cloud.','https://www.open3d.org/docs/release/tutorial/geometry/pointcloud.html'],
+['deeprob','see',2,'v','Video course','DeepRob: Deep Learning for Robot Perception','University of Michigan','Neural networks taught for the things robots need to recognise.','Watch the first two lectures.',YT+'PLf_SmXJixhnXoMs0Qvxe500BrjfbIOwSg'],
+
+['douglas','walk',1,'v','Video lessons','Control System Lectures','Brian Douglas','Feedback control explained with drawings and everyday examples.','Watch the lessons on feedback and transfer functions.',YT+'PLUMWjy5jgHK3j74Z5Tq6Tso1fSfVWZC8L'],
+['brunton','walk',2,'v','Video course','Control Bootcamp','Steve Brunton, University of Washington','State-space control, LQR and Kalman filters in a short series.','Follow along with the inverted pendulum.',YT+'PLMrJAkhIeNNR20Mz-VpzgfQs5zrYi085m'],
+['legged','walk',2,'v','Video course','Legged Robotics','Pranav Bhounsule, University of Illinois Chicago','A lecture course on how legged machines are modelled and controlled.','Watch the opening lectures and derive a pendulum yourself.',YT+'PLc7bpbeTIk74esZj1hd7LF3VYeJM3NYo5'],
+['fbs','walk',2,'v','Book','Feedback Systems','Karl Åström and Richard Murray','A respected control textbook, free to download.','Read chapter 1 and list the feedback loops around you.','https://fbsbook.org/'],
+['under','walk',3,'c','Online book','Underactuated Robotics','Russ Tedrake, MIT','Walking, running and flying robots that cannot control every joint directly.','Work through the simple pendulum chapter.','https://underactuated.mit.edu/'],
+['ocrl','walk',3,'v','Video course','Optimal Control and Reinforcement Learning','Zac Manchester, Carnegie Mellon','Joins trajectory optimisation with learning-based control.','Watch lecture 1 after a linear algebra refresher.',YT+'PLZnJoM76RM6IAJfMXd1PgGNXn3dxhkVgI'],
+
+['hfc','ai',1,'c','Course','Robotics course','Hugging Face','A gentle route from classical robotics to learning-based robots.','Start at unit 0.',HF+'learn/robotics-course/en/unit0/1'],
+['silver','ai',2,'v','Video course','Reinforcement Learning','David Silver, UCL and DeepMind','The lectures many researchers started with.','Watch lecture 1, then code a small grid world.',YT+'PLqYmG7hTraZDM-OYHWgPebj2MfCFzFObQ'],
+['sb3','ai',2,'c','Exercises','Stable-Baselines3 examples','DLR-RM and contributors','Train agents with PPO and other algorithms in a few lines.','Train PPO to balance the cart-pole.','https://stable-baselines3.readthedocs.io/en/master/guide/examples.html'],
+['ilab','ai',2,'g','Course','Getting Started With Isaac Lab','NVIDIA','Train robots in thousands of simulated copies at once.','Confirm you have a supported GPU, then run the first task.',NV+'getting-started-with-isaac-lab/latest/index.html'],
+['groot','ai',2,'g','Course','Humanoid robots with Isaac GR00T and Unitree G1','NVIDIA','The full workflow for developing and deploying a humanoid.','Read the overview to see each stage.',NV+'gr00t-e2e-workflow/latest/index.html'],
+['eth','ai',2,'v','Video course','Robot Learning: From Fundamentals to Foundation Models','Oier Mees, ETH Zurich','Lectures that lead up to today’s general-purpose robot models.','Watch the introduction.',YT+'PLPU18BnWYUZJx3_d901-GD6BGpeWwE2vx'],
+['cs285','ai',3,'g','Course','Deep Reinforcement Learning (CS285)','Sergey Levine, UC Berkeley','Graduate lectures and assignments on deep RL.','Try the imitation learning assignment.','https://rail.eecs.berkeley.edu/deeprlcourse/'],
+['openvla','ai',3,'g','Research code','OpenVLA','OpenVLA authors','An open model that turns an image and an instruction into robot actions.','Read the README and its fine-tuning section.',GH+'openvla/openvla'],
+
+['so101','arm',2,'k','Build guide','SO-101 arm: assembly and calibration','Hugging Face LeRobot','A low-cost, 3D-printable arm used widely for imitation learning.','Print or buy the parts, then calibrate each joint.',HF+'docs/lerobot/main/en/so101'],
+['lerobot','arm',2,'k','Tutorial','LeRobot tutorials','Hugging Face LeRobot','Record demonstrations, train a policy and run it on a real arm.','Explore an existing dataset before recording yours.',HF+'docs/lerobot/main/en/index'],
+['moveit','arm',2,'c','Tutorial','MoveIt 2 tutorials','MoveIt maintainers','Collision-free motion planning for arms in ROS 2.','Plan a motion in RViz with the demo arm.','https://moveit.picknik.ai/main/doc/tutorials/tutorials.html'],
+['manip','arm',3,'c','Online book','Robotic Manipulation','Russ Tedrake, MIT','Perception, planning and control for robots that handle objects.','Open the first chapter’s notebook.','https://manipulation.csail.mit.edu/'],
+['act','arm',3,'g','Research code','Action Chunking with Transformers','Tony Zhao and ALOHA authors','The training code behind a well-known two-arm learning method.','Reproduce the simulated cube transfer.',GH+'tonyzhaozh/act'],
+
+['pyrobo','move',2,'c','Exercises','PythonRobotics','Atsushi Sakai and contributors','Readable Python versions of the common planning and mapping algorithms.','Run the A* example and change the obstacles.','https://atsushisakai.github.io/PythonRobotics/'],
+['wmr','move',2,'v','Video course','Wheeled Mobile Robots','IIT Madras and IIT Palakkad, NPTEL','Modelling, simulation and control of robots on wheels.','Watch week 1 on types of locomotion.',YT+'PLyqSpQzTE6M9CXsZljkH_lCxRSiaXF566',1],
+['nav2','move',2,'c','Tutorial','Nav2 getting started','Nav2 maintainers','Make a ROS 2 robot find its own way across a map.','Send a goal to the simulated robot.','https://docs.nav2.org/jazzy/getting_started/quickstart/quickstart/'],
+['slam','move',3,'v','Video course','SLAM Course','Cyrill Stachniss, University of Freiburg','How a robot maps a place while locating itself in it.','Watch the introduction and the Bayes filter lecture.',YT+'PLgnQpQtFTOGQrZ4O5QzbIHgl3b1JHimN_'],
+['dronectl','move',2,'c','Course','Drone Systems and Control','IISc Bangalore, NPTEL','Aerodynamics, sensors, Kalman filtering and autonomous navigation.','Check the prerequisites: linear algebra and MATLAB.','https://onlinecourses.nptel.ac.in/noc25_ae30/preview',1],
+['aerial','move',3,'v','Course','Principles of Perception and Planning for Aerial Vehicles','IIIT Hyderabad, NPTEL','Camera-based mapping, motion planning and obstacle avoidance for drones, using ROS.','Look through the lesson list before enrolling.','https://nptel.ac.in/courses/101106001',1],
+['dronemap','move',3,'v','Course','AI driven Perception, Learning and Mapping for Drones','IISc Bangalore, NPTEL','Applies machine learning to what a drone sees and maps.','Read the course page and week plan.','https://nptel.ac.in/courses/108108001',1],
+['px4','move',2,'c','Tutorial','PX4 simulation guide','PX4 contributors','Fly an open-source autopilot without a real drone.','Take off and land in simulation.','https://docs.px4.io/main/en/simulation/'],
+
+['farmbot','farm',1,'v','Lessons','FarmBot Open Educational Resources','FarmBot','Openly licensed teaching material built around a gardening robot.','Browse the lessons. Many ideas work without the machine.','https://oer.farm.bot/docs/oer/intro'],
+['survey','farm',2,'v','Course','Drone Surveying','IIT Roorkee, NPTEL','Collecting and using survey data from drones.','Read the week plan and see which software it uses.','https://onlinecourses.nptel.ac.in/noc26_ce12/preview',1],
+['exprob','farm',2,'v','Course','Experimental Robotics','D. K. Pratihar, IIT Kharagpur, NPTEL','Lab demonstrations with an arm, a tracked robot, a six-legged robot and a drone.','Watch the tracked and six-legged robot experiments, which suit rough ground.','https://onlinecourses.nptel.ac.in/noc26_ge21/preview',1],
+['yst','farm',2,'c','Dataset','Yellow Sticky Traps image data','Wageningen University, 4TU.ResearchData','Annotated greenhouse trap photos with whitefly and two predatory bugs.','Open ten images and count the insects by eye.','https://data.4tu.nl/articles/_/12707066/1'],
+['glue','farm',2,'c','Dataset','Yellow Glue Paper Traps Dataset','CERTH, Greece','225 trap images from a tomato field, with whiteflies and black aphids labelled.','Compare the class counts before training a detector.','https://zenodo.org/record/7139220'],
+['trapml','farm',3,'v','Research paper','Insect Detection in Sticky Trap Images of Tomato Crops','Domingues et al., Agriculture, 2022','Tests YOLOv5 on open-field tomato trap images. Free to read.','Read how the images were tiled so small insects stay visible.','https://mdpi.com/2077-0472/12/11/1967'],
+['awesome','farm',1,'v','Link list','Awesome Agriculture','Bryce Johnston and contributors','Open-source farm software, sensors, robots and datasets in one list.','Open the Automation and Robotics section.',GH+'brycejohnston/awesome-agriculture']
+].map(a=>({id:a[0],c:a[1],l:a[2],n:a[3],f:a[4],t:a[5],b:a[6],s:a[7],d:a[8],u:a[9],i:a[10]}));
+const P=[
+['First robot','For school students',['ftc','webots','pibot','ros2']],
+['Walking robot','For engineering students',['nptel-prat','legged','mujoco','sb3','pupper']],
+['Farm robot','For agri-tech builders',['farmbot','cvpy','yst','ros2','nav2']],
+['Arm that learns','For AI developers',['hfc','so101','lerobot','act']]];
+/* ---- END OF EDITABLE CONTENT ---- */
+
+const $=i=>document.getElementById(i),L=['','Beginner','Intermediate','Advanced'],N={v:'Watch or read',c:'Computer',g:'GPU computer',k:'Robot or kit'};
+const by=Object.fromEntries(R.map(r=>[r.id,r])),KEY='p2-learn-done';
+let done=new Set,cur=0;
+try{done=new Set(JSON.parse(localStorage.getItem(KEY))||[])}catch(e){}
+const link=r=>`<a href="${r.u}" target="_blank" rel="noopener">${r.t}</a>`;
+const tick=(r,w)=>`<label class="tick"><input type="checkbox" data-id="${r.id}" ${done.has(r.id)?'checked':''} aria-label="Finished: ${r.t}">${w}</label>`;
+const prog=()=>{const s=P[cur][2],n=s.filter(i=>done.has(i)).length;$('prog').textContent=n?(n===s.length?'Path finished. Pick another one above.':`${n} of ${s.length} steps finished`):''};
+function path(){
+ $('tabs').innerHTML=P.map((p,i)=>`<button role="tab" id="tab${i}" aria-controls="steps" aria-selected="${i===cur}" tabindex="${i===cur?0:-1}"><b>${p[0]}</b><span>${p[1]}</span></button>`).join('');
+ $('steps').setAttribute('aria-labelledby','tab'+cur);
+ $('steps').innerHTML=P[cur][2].map((id,i)=>{const r=by[id];return`<li><span class="n" aria-hidden="true">${i+1}</span>${link(r)}<p>${r.d}</p>${tick(r,'Finished')}</li>`}).join('');prog()}
+function list(){
+ const q=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),c=$('top').value,l=$('lev').value;
+ const m=R.filter(r=>(!c||r.c===c)&&(!l||r.l==l)&&(!$('ind').checked||r.i)&&(!$('nohw').checked||'vc'.includes(r.n))&&q.every(w=>[r.t,r.b,r.s,r.d,r.f,T.find(t=>t[0]===r.c)[1],L[r.l]].join(' ').toLowerCase().includes(w)));
+ $('list').innerHTML=T.map(t=>{const x=m.filter(r=>r.c===t[0]).sort((a,b)=>a.l-b.l);return x.length?`<section class="top"><div><h3>${t[1]}</h3><p>${t[2]}</p></div><ul>${x.map(r=>`<li class="r${done.has(r.id)?' done':''}"><div><h4>${link(r)}</h4><p class="by">${r.b}</p><p>${r.s}</p><p class="first"><b>First step:</b> ${r.d}</p></div><aside><b>${L[r.l]}</b><span>${r.f}</span><br>${N[r.n]!==r.f?`<span>${N[r.n]}</span>`:''}${r.i?'<br><span class="ind">Indian institute</span>':''}<br>${tick(r,'Finished')}</aside></li>`).join('')}</ul></section>`:''}).join('');
+ $('cnt').textContent=m.length===R.length?`${R.length} resources`:`${m.length} of ${R.length} resources`;$('none').hidden=!!m.length}
+$('top').innerHTML='<option value="">All topics</option>'+T.map(t=>`<option value="${t[0]}">${t[1]}</option>`).join('');
+const pick=(i,f)=>{cur=i;path();if(f)$('tab'+i).focus()};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.id.slice(3),1)});
+$('tabs').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pick((cur+d+P.length)%P.length,1)}});
+document.addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;e.target.checked?done.add(id):done.delete(id);
+ try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(x){}
+ document.querySelectorAll(`[data-id="${id}"]`).forEach(x=>{x.checked=e.target.checked;x.closest('.r')?.classList.toggle('done',x.checked)});prog()});
+$('q').addEventListener('input',list);for(const i of['top','lev','ind','nohw'])$(i).addEventListener('change',list);
+$('clr').addEventListener('click',()=>{$('q').value=$('top').value=$('lev').value='';$('ind').checked=$('nohw').checked=false;list();$('q').focus()});
+path();list();
+
+/* robot leg: two-link inverse kinematics */
+const H=[200,170],S=120,G=385,svg=$('leg');
+function knee(fx,fy){const x=fx-H[0],y=fy-H[1],d=Math.hypot(x,y),h=Math.sqrt(Math.max(0,S*S-d*d/4));return[H[0]+x/2+h*y/d,H[1]+y/2-h*x/d,d]}
+const seg=(k,x,y)=>`M${H}L${k[0]} ${k[1]}L${x} ${y}`;
+$('far').setAttribute('d',seg(knee(156,382),156,382));
+function pose(x,y,slide){
+ y=Math.min(G,y);x=Math.max(130,Math.min(400,x));
+ let d=Math.hypot(x-H[0],y-H[1]),r=S*Math.SQRT2,w=Math.abs(d-r)<4?r:Math.max(112,Math.min(236,d));
+ if(d<1){y=H[1]+112;x=H[0];d=112;w=112}
+ x=H[0]+(x-H[0])*w/d;y=Math.max(H[1]+30,H[1]+(y-H[1])*w/d);
+ const k=knee(x,y),a=2*Math.asin(Math.min(1,k[2]/2/S))*180/Math.PI,right=Math.abs(a-90)<.6;
+ const u=[(H[0]-k[0])/S,(H[1]-k[1])/S],v=[(x-k[0])/S,(y-k[1])/S],m=38,p=(q,n)=>[k[0]+q[0]*n,k[1]+q[1]*n];
+ $('near').setAttribute('d',seg(k,x,y));$('knee').setAttribute('cx',k[0]);$('knee').setAttribute('cy',k[1]);
+ $('mark').setAttribute('d',right?`M${p(u,m)}L${[k[0]+(u[0]+v[0])*m,k[1]+(u[1]+v[1])*m]}L${p(v,m)}`:`M${p(u,m)}A${m} ${m} 0 0 0 ${p(v,m)}`);
+ $('foot').setAttribute('transform',`translate(${x} ${y})`);
+ const tx=Math.min(k[0]+26,374);$('ang').textContent=Math.round(a)+'°';$('pi').textContent=right?'= π/2':'';
+ for(const[i,o]of[['ang',-2],['pi',26]]){$(i).setAttribute('x',tx);$(i).setAttribute('y',k[1]+o)}
+ if(slide)$('lift').value=Math.round((G-y)/(G-200)*100)}
+let drag=false;const pt=e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());pose(q.x,q.y,1)};
+$('foot').addEventListener('pointerdown',e=>{drag=true;$('foot').setPointerCapture(e.pointerId)});
+$('foot').addEventListener('pointermove',e=>{if(drag)pt(e)});
+for(const n of['pointerup','pointercancel'])$('foot').addEventListener(n,()=>drag=false);
+$('lift').addEventListener('input',e=>{const t=e.target.value/100;pose(200+90*Math.min(1,t/.38),G-t*(G-200))});
+pose(290,314,1);
+}
+</script></body></html>
